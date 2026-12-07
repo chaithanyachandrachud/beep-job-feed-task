@@ -1,4 +1,5 @@
 """Tiny job feed for freshers. Read data/jobs.json, clean it, and filter it."""
+import os
 import json
 import re
 from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
@@ -153,9 +154,11 @@ class JobFeedHandler(BaseHTTPRequestHandler):
 
 
 def main():
-    server = HTTPServer(("127.0.0.1", 8000), JobFeedHandler)
+    port = int(os.environ.get("PORT", 8000))
 
-    print("Job Feed API running at http://127.0.0.1:8000/jobs")
+    server = HTTPServer(("0.0.0.0", port), JobFeedHandler)
+
+    print(f"Job Feed API running on port {port}")
 
     try:
         server.serve_forever()
